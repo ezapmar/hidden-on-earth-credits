@@ -166,6 +166,17 @@ describe("pages", () => {
     expect(play).toMatch(new RegExp(`content="[^"]*\\b${n} famous paintings`));
   });
 
+  it("quote the number of paintings the app has, which is the number credited", () => {
+    // A painting added to the app gets a row on credits.html and nothing else on this site, so
+    // that table is the count. The home page went on saying 48 after 1.4 shipped with 63.
+    const credits = readRepoText("credits.html");
+    const table = credits.slice(credits.indexOf("<tbody>"), credits.indexOf("</tbody>"));
+    const n = (table.match(/<tr>/g) ?? []).length;
+    expect(n).toBeGreaterThan(library.levels.length);
+    expect(home).toContain(`The iPad and iPhone app has ${n},`);
+    expect(home).toContain(`The app has ${n} paintings`);
+  });
+
   it("list on each gallery card exactly what that painting holds", () => {
     // tools/wire-site.py writes these from play/levels.json; this fails if a card is edited by
     // hand, or a level changes and the script is not re-run.

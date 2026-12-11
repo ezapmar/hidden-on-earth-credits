@@ -2,6 +2,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderPicker, renderStickerBook } from "../../play/home.js";
 import { allKeys, loadFixture, lvl } from "../fixtures/library.js";
+import { readRepoText } from "../fixtures/repo.js";
 
 let root, state;
 beforeEach(() => {
@@ -105,12 +106,19 @@ describe("picker", () => {
     expect(onStickers).toHaveBeenCalledOnce();
   });
 
-  it("ends with the iOS app promo, saying 'coming soon' until there is a store link", () => {
+  it("ends with the iOS app promo, linking to the listing the home page links to", () => {
     renderPicker(root, { onPick() {}, onStickers() {} });
     const promo = root.lastElementChild;
     expect(promo.classList.contains("app-promo")).toBe(true);
-    expect(promo.querySelector("a")).toBeNull();
-    expect(text(promo.querySelector(".app-badge.soon"))).toBe("Coming soon to the App Store");
+    // The app is on the App Store, so "coming soon" would be wrong; and the two pages that
+    // send people there must send them to the same listing.
+    expect(promo.querySelector(".soon")).toBeNull();
+    const badge = promo.querySelector("a.app-badge");
+    expect(text(badge)).toBe("Download on the App Store");
+    expect(badge.getAttribute("href")).toMatch(/^https:\/\/apps\.apple\.com\/app\/id\d+$/);
+    expect(readRepoText("index.html")).toContain(`href="${badge.getAttribute("href")}"`);
+    expect(badge.target).toBe("_blank");
+    expect(badge.rel).toBe("noopener");
   });
 
   it("replaces what was there on a re-render instead of appending", () => {
