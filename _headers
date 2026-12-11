@@ -10,6 +10,10 @@
 /assets/zoom/*
   Cache-Control: public, max-age=31536000, immutable
 
+# The iPad app's remote music tracks, named by the SHA-256 of their bytes (tools/publish-app-music.mjs).
+/assets/music/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /assets/paintings.json
   Cache-Control: public, max-age=0, must-revalidate
 
