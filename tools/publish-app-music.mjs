@@ -20,9 +20,8 @@
    --check copies nothing and fails if a remote track in music.json is not published yet, or a
    published file is not what its name says.
 
-   Until the app's music change is merged to seek-and-find master, the default --app has no
-   music.json, so --check with the default fails; pass --app to the branch's Resources. For that
-   reason `npm run check` does not run it yet.
+   `npm run check` runs --check against the default --app, the seek-and-find checkout next to
+   this repo, so that checkout must be on a master that has music.json (merged 12 Dec 2026).
 */
 import { createHash } from 'node:crypto';
 import fs from 'node:fs/promises';
