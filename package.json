@@ -11,7 +11,7 @@
     "app:music": "node tools/publish-app-music.mjs",
     "painters": "node tools/build-painters.mjs",
     "play:core": "cd ../seek-and-find-web && npm run build && npm run vendor -- ../hidden-on-earth-credits/play/core",
-    "check": "node tools/make-play-data.mjs --check && node tools/verify-images.mjs && node tools/publish-app-zoom.mjs --check && node tools/build-painters.mjs --check && cd ../seek-and-find-web && npm run build && npm run vendor -- ../hidden-on-earth-credits/play/core --check",
+    "check": "node tools/make-play-data.mjs --check && node tools/verify-images.mjs && node tools/publish-app-zoom.mjs --check && node tools/publish-app-music.mjs --check && node tools/build-painters.mjs --check && cd ../seek-and-find-web && npm run build && npm run vendor -- ../hidden-on-earth-credits/play/core --check",
     "serve": "python3 -m http.server 8080",
     "test": "vitest run",
     "test:watch": "vitest",
