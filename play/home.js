@@ -13,10 +13,10 @@ import { L10n, totalTargets } from "./core/index.js";
 import { collectionRows, pictureEl, state, stickerURLs, tierURLs } from "./data.js";
 import { symbolSVG } from "./symbols.js";
 
-// The App Store page for the iOS app. Empty until the app is live: the promo at the foot of
-// the picker then says "coming soon" instead of linking to a listing that does not exist yet.
-// Set it to the app's URL (https://apps.apple.com/app/id<number>) on release day.
-const APP_STORE_URL = "";
+// The App Store page for the iOS app, the same listing index.html links to (a test holds the
+// two together). Left empty, the promo at the foot of the picker says "coming soon" instead of
+// linking; that is for a build with no listing yet.
+const APP_STORE_URL = "https://apps.apple.com/app/id6821354662";
 
 const el = (tag, className, text) => {
   const n = document.createElement(tag);
