@@ -20,7 +20,8 @@
    --check copies nothing and fails if a remote track in music.json is not published yet, or a
    published file is not what its name says.
 
-   `npm run check` runs it with --check against the app's checkout beside this repository.
+   `npm run check` runs --check against the default --app, the seek-and-find checkout next to
+   this repo, so that checkout must be on a master that has music.json (merged 12 Dec 2026).
 */
 import { createHash } from 'node:crypto';
 import fs from 'node:fs/promises';
