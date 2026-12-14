@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <title>Hidden on Earth</title>
+  <!--
+    The mark: a magnifying glass, and under its lens an eye counted in knots, the way the site's
+    kilim motifs are. Flat fills from the site palette and nothing else.
+
+    The square is full bleed and has no corners of its own: iOS, the web manifest and the pages'
+    stepped clip each cut theirs. The eye is 13 by 7 knots of 40 units on the centre of the lens
+    (452, 452), and every knot edge sits on a whole unit.
+
+    tools/build-icons.mjs renders the icon files from this drawing (npm run icons).
+  -->
+
+  <!-- cream ground, vermilion handle, soot lens -->
+  <rect width="1024" height="1024" fill="#FBDEA5"/>
+  <path d="M664 664L822 822" fill="none" stroke="#F24B1E" stroke-width="92" stroke-linecap="round"/>
+  <circle cx="452" cy="452" r="300" fill="#3A2A22"/>
+
+  <!-- the white of the eye: rows of 1, 5, 9, 13, 9, 5 and 1 knots -->
+  <path fill="#FBF2E3" d="M432 312h40v40h-40z M352 352h200v40h-200z M272 392h360v40h-360z M192 432h520v40h-520z M272 472h360v40h-360z M352 512h200v40h-200z M432 552h40v40h-40z"/>
+  <!-- the iris, teal: rows of 3, 5, 5, 5 and 3 -->
+  <path fill="#0C9794" d="M392 352h120v40h-120z M352 392h200v120h-200z M392 512h120v40h-120z"/>
+  <!-- the pupil: one knot -->
+  <path fill="#3A2A22" d="M432 432h40v40h-40z"/>
+</svg>
