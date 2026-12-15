@@ -92,6 +92,21 @@ own bytes, and writes that name back into `painters.json`. The portraits are bun
 app and are not published on this site; their sources are recorded in the game's `CREDITS.md`
 and listed on `credits.html`, where `--check` fails on a portrait with no row.
 
+## The icon
+
+`assets/logo.svg` is the mark: a magnifying glass, and under its lens an eye counted in knots, as
+the kilim motifs on the pages are. The five icon files the pages, the game and the web manifest
+name (`icon-512.png`, `icon-512.webp`, `icon-192.png`, `apple-touch-icon.png`, `favicon-64.png`)
+are renders of that drawing:
+
+```bash
+npm run icons                    # writes the five files from assets/logo.svg
+```
+
+The icon test fails when a file is no longer the drawing, and `npm run check` runs the same
+comparison. The iPad app keeps its own copies in its asset catalog (`AppIcon`, `Logo` and
+`LaunchLogo`, in the `seek-and-find` repo); when the drawing changes, change them there too.
+
 ## Installing it
 
 `manifest.webmanifest` makes the browser game installable: Add to Home Screen on a phone or
