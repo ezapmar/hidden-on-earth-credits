@@ -15,8 +15,6 @@ Design follows the brainless family, on a cream kilim ground rather than a dark 
 
 The painting list on the home page and the hiding places in the playable painting are copied from the game's `levels.json` (in the `seek-and-find` repo). When a painting or a count changes in the game, change it here too.
 
-The four pictures in *Your collection* are original works by Dünya Üçer, used with the family's permission. They are not published on this site, and the image pipeline below refuses them by default.
-
 ## Images
 
 Every painting on the site, and every painting the web game will play, comes out of one script: `tools/build-images.mjs`. It reads the game's `levels.json` and the source paintings beside it, and writes to `assets/img/` plus a manifest at `assets/paintings.json`. Nothing is drawn by hand.
