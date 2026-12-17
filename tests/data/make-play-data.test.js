@@ -11,7 +11,7 @@ import { readRepoJSON, readRepoText, repoPath } from "../fixtures/repo.js";
 const committed = readRepoJSON("play/levels.json");
 // The game's row of the family's own pictures: published, empty, as the web's invitation.
 const picturesRow = committed.collections.find((c) => c.personal).id;
-// The game's row of Dünya's drawings: every picture in it is refused, so the row is not published.
+// The game's row of the family's drawings: every picture in it is refused, so the row is not published.
 const drawingsRow = { id: "drawings", titles: { en: "Drawings" }, symbol: "paintbrush.fill", personal: true };
 
 let dir;
@@ -31,7 +31,7 @@ function gameCatalogue({ drop = [] } = {}) {
         .filter((l) => !drop.includes(l.id))
         // Fields the game keeps for the image build; none of them may be published.
         .map((l) => ({ ...l, source: `Sources/${l.id}.jpg`, license: "CC0" })),
-      extra("dunya_drawing", drawingsRow.id),
+      extra("family_drawing", drawingsRow.id),
       extra("not_in_demo", "animals"),
     ],
   };
@@ -64,9 +64,9 @@ describe("make-play-data", () => {
     const out = path.join(dir, "out.json");
     const res = run(gameCatalogue(), "--out", out);
     const ids = JSON.parse(readFileSync(out, "utf8")).levels.map((l) => l.id);
-    expect(ids).not.toContain("dunya_drawing");
+    expect(ids).not.toContain("family_drawing");
     expect(ids).not.toContain("not_in_demo");
-    expect(res.stdout).toMatch(/refused 1 personal: dunya_drawing/);
+    expect(res.stdout).toMatch(/refused 1 personal: family_drawing/);
     expect(res.stdout).toMatch(/held back 1 not in the demo list/);
   });
 
