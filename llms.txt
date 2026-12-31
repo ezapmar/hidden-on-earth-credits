@@ -1,0 +1,10 @@
+# Hidden on Earth: Seek & Find
+
+> A seek-and-find game for the whole family, played on famous paintings. The things to find are the ones the painter put there. No ads and no tracking.
+
+- [Home](https://hiddenonearth.ucer.us/): what the game is, and the paintings.
+- [Play in the browser](https://hiddenonearth.ucer.us/play/): no account, no ads, no clock.
+- [Art credits and sources](https://hiddenonearth.ucer.us/credits): every painting and where its image comes from.
+- [Support](https://hiddenonearth.ucer.us/support): help and contact.
+- [Privacy policy](https://hiddenonearth.ucer.us/privacy): the app collects no data.
+- [App Store](https://apps.apple.com/app/id6821354662): the iPad and iPhone app.
